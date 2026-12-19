@@ -1,21 +1,23 @@
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { getTranslations } from "../i18n";
-import type { Language } from "../types/language.type";
+import { resolveLang, getTranslations } from "../i18n";
 import '../styles/global.css'
 
 interface Props {
   title?: string;
   description?: string;
+  /** Path of the preferred URL, for pages served at more than one. */
+  canonical?: string;
 }
 
-const lang = Astro.params.lang as Language;
+const lang = resolveLang(Astro.params.lang);
 const t = getTranslations(lang);
 
 const {
   title = `Juan Antonio García Jiménez`,
   description = t.home.introduce_my_self,
+  canonical,
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL;
@@ -28,6 +30,7 @@ const base = import.meta.env.BASE_URL;
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={new URL(canonical, Astro.site).href} />}
     <script is:inline>
       (function() {
         try {

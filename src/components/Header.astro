@@ -1,9 +1,8 @@
 ---
 import ThemeToggle from "./ThemeToggle.astro";
-import { getTranslations, languages } from "../i18n";
-import type { Language } from "../types/language.type";
+import { resolveLang, getTranslations, languages } from "../i18n";
 
-const lang = Astro.params.lang as Language;
+const lang = resolveLang(Astro.params.lang);
 const t = getTranslations(lang);
 
 const languageOptions = languages.map((code) => ({
@@ -20,7 +19,8 @@ const navLinks = [
 ];
 
 const homeHref = navLinks[0].href;
-const path = Astro.url.pathname.replace(/\/$/, "");
+// The root is the home page too.
+const path = Astro.params.lang ? Astro.url.pathname.replace(/\/$/, "") : homeHref;
 // Home is a prefix of every other page, so it only matches exactly.
 const isActive = (href: string) =>
   path === href || (href !== homeHref && path.startsWith(`${href}/`));

@@ -1,9 +1,8 @@
 ---
-import { getTranslations } from "../i18n";
+import { resolveLang, getTranslations } from "../i18n";
 import { legalOwner, copyrightSince } from "../content/legal";
-import type { Language } from "../types/language.type";
 
-const lang = Astro.params.lang as Language;
+const lang = resolveLang(Astro.params.lang);
 const t = getTranslations(lang);
 
 const base = import.meta.env.BASE_URL;

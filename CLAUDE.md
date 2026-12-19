@@ -35,9 +35,11 @@ This matters because of a failure mode already hit once: if an adapter (`@astroj
 
 That portability only holds because **every internal link is built from `import.meta.env.BASE_URL`**, as [Header.astro](src/components/Header.astro) does. Keep it that way even though `BASE_URL` is currently just `/`. This applies inside client `<script>` blocks too — Vite inlines `BASE_URL` there (see the language switcher in [BaseLayout.astro](src/layouts/BaseLayout.astro)). Relative links (`./technical`) are also wrong: Astro builds directory-style URLs, so they resolve one level too deep.
 
-### Root redirect
+### The site root
 
-`i18n.routing.redirectToDefaultLocale` is explicitly `false`. With `prefixDefaultLocale: true`, Astro's own `/` redirect returns a bodyless response that a **static** build cannot write to disk, so `dist/index.html` silently never gets created and the site root 404s. [src/pages/index.astro](src/pages/index.astro) does the redirect instead with a `<meta http-equiv="refresh">` — no JS, so no blank flash and crawlers follow it. If you ever see `(file not created, response body was empty)` in build output, this is why.
+`/` does not redirect: [src/pages/index.astro](src/pages/index.astro) renders the same [HomePage.astro](src/components/HomePage.astro) as `/[lang]/`, in English (`rootLanguage` in [src/i18n/index.ts](src/i18n/index.ts)), with its canonical URL pointing at `/en/`. Every link on it leads to a localized route. Having no `[lang]` param, the root is why shared components get the language from `resolveLang(Astro.params.lang)` rather than from a bare cast.
+
+`i18n.routing.redirectToDefaultLocale` stays explicitly `false`. With `prefixDefaultLocale: true`, Astro's own `/` redirect returns a bodyless response that a **static** build cannot write to disk, so the site root would 404. If you ever see `(file not created, response body was empty)` in build output, this is why.
 
 ### i18n
 
@@ -45,7 +47,7 @@ Spanish (default), English and Catalan, routed under `/es/…`, `/en/…` and `/
 
 - `getTranslations(lang)` returns the dictionary; `getStaticPaths` is shared by every page under `[lang]/` via `export { getStaticPaths } from "…/i18n"`.
 - [es.ts](src/i18n/es.ts) is the source of truth. [en.ts](src/i18n/en.ts) and [ca.ts](src/i18n/ca.ts) are annotated `typeof es`, so a missing or misspelled key is a build error rather than `undefined` rendered to a visitor. Keep that annotation on any new locale. `languageOptions` is the one dictionary entry that is *not* translated: every locale lists the language names in their own language (Español / English / Català), so the switcher stays readable to someone stuck on a locale they cannot read.
-- `BaseLayout`, `Header`, and `ProjectCard` all derive `lang` from `Astro.params` rather than taking it as a prop — that's the convention, and it's why the `<html lang>` attribute can't be forgotten. `BaseLayout` takes optional `title`/`description` props only.
+- `BaseLayout`, `Header`, and `ProjectCard` all derive `lang` from `Astro.params` (through `resolveLang`) rather than taking it as a prop — that's the convention, and it's why the `<html lang>` attribute can't be forgotten. `BaseLayout` takes optional `title`/`description` props only.
 
 Adding a locale touches: `locales` in [astro.config.mjs](astro.config.mjs), the `Language` union in [src/types/language.type.ts](src/types/language.type.ts), a new `src/i18n/<lang>.ts`, the `dictionaries` map in [src/i18n/index.ts](src/i18n/index.ts), a `languageOptions` entry in each dictionary, a `src/content/projects_<lang>.ts` wired into `projectsByLang` in [projects.ts](src/content/projects.ts), and the hand-written locale block in [404.astro](src/pages/404.astro). Pages and the switcher derive everything else.
 
