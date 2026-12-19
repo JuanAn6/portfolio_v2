@@ -12,7 +12,7 @@ const projects: Project[] = [
         img: school,
         link: 'school/info',
         show_link: true,
-        show_technical: true,
+        show_technical: false,
         git_hub_link: '',
         git_hub_link_show: false,
         stack: ['Laravel', 'React', 'MySQL'],
