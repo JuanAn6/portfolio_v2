@@ -7,7 +7,7 @@ import charts3dimg from '../assets/imgs/chart3dimg.png';
 const projects: Project[] = [
     {
         title: 'Gestor de archivos',
-        description: 'Gestor de archivos integral, se puede instalar en un servidor privado para mantener documentos sesibles centralizados y privados.',
+        description: 'Gestor de archivos integral, se puede instalar en un servidor privado para mantener documentos sensibles centralizados y privados.',
         img: file_manager,
         link: 'file_manager/info',
         show_link: false,
@@ -18,7 +18,7 @@ const projects: Project[] = [
     },
     {
         title: 'Gestor de biblioteca',
-        description: 'Una pequeña aplicación para poder gestionar los prestamos de libros, los libros dentro de la biblioteca y portal de usuario para solicitar o devolver los libros.',
+        description: 'Una pequeña aplicación para poder gestionar los préstamos de libros, los libros dentro de la biblioteca y portal de usuario para solicitar o devolver los libros.',
         img: library_manager,
         link: 'library_manager/info',
         show_link: false,
