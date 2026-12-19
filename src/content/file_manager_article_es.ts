@@ -7,10 +7,6 @@ import icons from "./article_icons";
  * hacerla y en qué ruta de `public/` dejarla.
  */
 const fileManager: ProjectArticles = {
-    tabs: {
-        info: "Información",
-        technical: "Detalle técnico",
-    },
     info: {
         title: "Gestor de archivos",
         meta_title: "Gestor de archivos — Juan Antonio",

@@ -1,47 +1,36 @@
 ---
-// Shared header for the project pages: the title condensed in caps and the
-// two tabs as a single segmented control — the active one is the only solid
-// piece on the sheet.
-//
-// `showTechnical` is the switch that matches `show_technical` on the project
-// card: a project whose technical write-up is not written yet has no page
-// behind that tab, so the tab is not drawn at all and the control collapses to
-// the single information one.
+import { getTranslations } from "../../i18n";
+import type { Language } from "../../types/language.type";
+
+// Shared header for the project pages: the title and the tabs as a single
+// segmented control. `aria-current` is what fills the active one.
 interface Props {
   title: string;
   projectBase: string;
   active: "info" | "technical";
+  /** Matches `show_technical` on the project card: no write-up yet, no tab. */
   showTechnical?: boolean;
-  /** Tab labels, when the project's articles carry translated ones. */
-  infoLabel?: string;
-  technicalLabel?: string;
 }
 
-const {
-  title,
-  projectBase,
-  active,
-  showTechnical = true,
-  infoLabel = "Information content",
-  technicalLabel = "Technical content",
-} = Astro.props;
+const { title, projectBase, active, showTechnical = true } = Astro.props;
+const t = getTranslations(Astro.params.lang as Language);
+
+const tabs = [
+  { key: "info", label: t.projects.tab_info },
+  ...(showTechnical ? [{ key: "technical", label: t.projects.tab_technical }] : []),
+];
 ---
 
-<div class="flex w-full flex-wrap items-center justify-between gap-6 pb-8">
-  <h1 class="font-heading text-4xl md:text-5xl font-semibold uppercase tracking-[0.02em]">{title}</h1>
+<div class="flex flex-wrap items-center justify-between gap-6 pt-14 sm:pt-20">
+  <h1 class="text-4xl font-semibold tracking-tighter sm:text-6xl">{title}</h1>
 
-  <nav class="seg" aria-label={title}>
-    <a
-      href={`${projectBase}/info`}
-      class="seg-opt"
-      aria-current={active === "info" ? "page" : undefined}
-    >{infoLabel}</a>
-    {showTechnical && (
+  <nav class="inline-flex rounded-full border border-rule bg-surface p-1" aria-label={title}>
+    {tabs.map((tab) => (
       <a
-        href={`${projectBase}/technical`}
-        class="seg-opt"
-        aria-current={active === "technical" ? "page" : undefined}
-      >{technicalLabel}</a>
-    )}
+        href={`${projectBase}/${tab.key}`}
+        aria-current={active === tab.key ? "page" : undefined}
+        class="rounded-full px-4 py-2 text-sm font-medium text-muted transition-colors hover:text-ink aria-[current=page]:bg-primary aria-[current=page]:text-on-primary"
+      >{tab.label}</a>
+    ))}
   </nav>
 </div>

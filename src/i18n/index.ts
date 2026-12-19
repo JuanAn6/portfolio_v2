@@ -10,6 +10,13 @@ const dictionaries: Record<Language, Dictionary> = { es, en, ca };
 
 export const languages = Object.keys(dictionaries) as Language[];
 
+/** Language of the site root (`/`), the one page with no `[lang]` param. */
+export const rootLanguage: Language = "en";
+
+export function resolveLang(param: string | undefined): Language {
+    return (param as Language | undefined) ?? rootLanguage;
+}
+
 export function getTranslations(lang: Language): Dictionary {
     return dictionaries[lang];
 }

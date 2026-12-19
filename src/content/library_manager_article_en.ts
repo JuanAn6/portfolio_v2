@@ -3,10 +3,6 @@ import icons from "./article_icons";
 
 /** English version of the "Library manager" article. Mirrors `library_manager_article_es.ts`. */
 const libraryManager: ProjectArticles = {
-    tabs: {
-        info: "Overview",
-        technical: "Technical detail",
-    },
     info: {
         title: "Library manager",
         meta_title: "Library manager — Juan Antonio",

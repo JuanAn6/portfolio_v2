@@ -3,10 +3,6 @@ import icons from "./article_icons";
 
 /** English version of the "Charts 3d" article. Mirrors `charts_3d_article_es.ts`. */
 const charts3d: ProjectArticles = {
-    tabs: {
-        info: "Overview",
-        technical: "Technical detail",
-    },
     info: {
         title: "Charts 3d",
         meta_title: "Charts 3d — Juan Antonio",

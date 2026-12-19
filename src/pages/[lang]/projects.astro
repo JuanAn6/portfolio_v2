@@ -1,46 +1,31 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-
+import PageTitle from "../../components/PageTitle.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
 import { getTranslations } from "../../i18n";
+import { getProjects } from "../../content/projects";
 import type { Language } from "../../types/language.type";
-import type { Project } from "../../types/project.type";
-
-import projectsEs from '../../content/projects_es';
-import projectsEn from '../../content/projects_en';
-import projectsCa from '../../content/projects_ca';
-import ProjectCard from '../../components/ProjectCard.astro'
 
 export { getStaticPaths } from "../../i18n";
 
 const lang = Astro.params.lang as Language;
 const t = getTranslations(lang);
+const projects = getProjects(lang);
 
-const projectsByLang: Record<Language, Project[]> = { es: projectsEs, en: projectsEn, ca: projectsCa };
-const projects = projectsByLang[lang];
+// The first card spans the row; so does the last one when it would be left
+// alone in a two-column row.
+const isWide = (i: number) =>
+  i === 0 || (i === projects.length - 1 && projects.length % 2 === 0);
 ---
 
 <BaseLayout title={`${t.projects.title} — ${t.nav.my_name}`} description={t.projects.introduction}>
-  <section class="pb-12">
-    <h1 class="display">{t.projects.title}</h1>
-    <p class="mt-6 max-w-[60ch] text-muted">
-      {t.projects.introduction}
-    </p>
-  </section>
+  <PageTitle title={t.projects.title} intro={t.projects.introduction} />
 
-  <section>
-    <span class="kicker">01 · {t.kickers.catalog}</span>
-    <hr class="caption-rule" />
+  <!-- The cards are h3; this keeps the heading outline without a gap. -->
+  <h2 class="sr-only">{t.projects.title}</h2>
+  <div class="mt-14 grid gap-5 md:grid-cols-2">
+    {projects.map((p, i) => <ProjectCard project={p} wide={isWide(i)} />)}
+  </div>
 
-    <!-- The registration marks stick out 7px from the frame, so the gap between
-         cells keeps a full unit of air. -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-10 mt-8">
-      { projects.map((p) => <ProjectCard project={p} /> ) }
-    </div>
-
-    {projects.length === 0 && (
-      <p class="mt-8 font-heading text-xl uppercase tracking-[0.04em] text-muted">
-        {t.workingOnThis}
-      </p>
-    )}
-  </section>
+  {projects.length === 0 && <p class="mt-8 text-xl text-muted">{t.workingOnThis}</p>}
 </BaseLayout>

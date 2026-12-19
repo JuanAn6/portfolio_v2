@@ -1,9 +1,8 @@
 ---
 import ThemeToggle from "./ThemeToggle.astro";
-import { getTranslations, languages } from "../i18n";
-import type { Language } from "../types/language.type";
+import { resolveLang, getTranslations, languages } from "../i18n";
 
-const lang = Astro.params.lang as Language;
+const lang = resolveLang(Astro.params.lang);
 const t = getTranslations(lang);
 
 const languageOptions = languages.map((code) => ({
@@ -18,64 +17,68 @@ const navLinks = [
   { href: `${baseUrl}${lang}/projects`, label: t.nav.projects },
   { href: `${baseUrl}${lang}/about`, label: t.nav.about_me },
 ];
+
+const homeHref = navLinks[0].href;
+// The root is the home page too.
+const path = Astro.params.lang ? Astro.url.pathname.replace(/\/$/, "") : homeHref;
+// Home is a prefix of every other page, so it only matches exactly.
+const isActive = (href: string) =>
+  path === href || (href !== homeHref && path.startsWith(`${href}/`));
 ---
 
-<!-- The header is the first drawn rule of the page: no shadow, no rounded
-     corners, just a hairline against the paper. -->
-<header class="w-full bg-paper border-b border-rule sticky top-0 z-50">
-  <nav class="max-w-6xl mx-auto flex flex-wrap items-center justify-between px-6 py-4">
-    <a
-      href={`${baseUrl}${lang}`}
-      class="font-heading text-xl font-semibold uppercase tracking-[0.06em] text-ink no-underline hover:text-steel-text"
-    >
+<header class="sticky top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+  <nav
+    class="mx-auto flex max-w-6xl flex-wrap items-center justify-between rounded-[1.75rem] border border-rule bg-paper/80 py-2 pr-2 pl-5 shadow-soft backdrop-blur-xl"
+  >
+    <a href={homeHref} class="font-semibold tracking-tight transition-colors hover:text-steel-text">
       {t.nav.my_name}
     </a>
 
     <button
       id="menu-btn"
+      type="button"
       aria-label={t.menuLabel}
       aria-expanded="false"
       aria-controls="menu-items"
-      class="btn btn-icon md:hidden"
+      class="inline-flex size-10 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-steel/15 md:hidden"
     >
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
-        <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7"></path>
+      <svg class="size-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+        <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 16h16"></path>
       </svg>
     </button>
 
-    <div id="menu-items" class="hidden w-full md:flex md:w-auto md:items-center">
-      <div class="flex flex-col md:flex-row items-stretch md:items-center gap-6 mt-4 md:mt-0 pb-4 md:pb-0">
-
-        <ul class="flex flex-col md:flex-row gap-6 w-full">
-          {navLinks.map((link) => (
-            <li>
-              <a
-                href={link.href}
-                class="block w-full font-heading text-sm font-semibold uppercase tracking-[0.08em] text-ink no-underline hover:text-steel-text"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <div class="flex items-center gap-4 border-t md:border-t-0 border-rule pt-4 md:pt-0 w-full md:w-auto">
-          <form id="lang-form">
-            <!-- Square and hairline, like every other control in the system. -->
-            <select
-              id="lang-select"
-              aria-label={t.languageLabel}
-              class="input w-auto min-h-0 cursor-pointer py-1 font-heading text-sm uppercase tracking-[0.06em]"
+    <div
+      id="menu-items"
+      class="hidden w-full flex-col gap-3 pt-3 pr-3 pb-3 md:flex md:w-auto md:flex-row md:items-center md:p-0"
+    >
+      <ul class="flex flex-col gap-1 md:flex-row">
+        {navLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              aria-current={isActive(link.href) ? "page" : undefined}
+              class="-ml-3 block rounded-full px-4 py-2 text-sm font-medium text-muted transition-colors hover:text-ink aria-[current=page]:bg-steel/15 aria-[current=page]:text-steel-text md:ml-0"
             >
-              {languageOptions.map((langOpt) => (
-                <option value={langOpt.code} selected={langOpt.code === lang}>
-                  {langOpt.label}
-                </option>
-              ))}
-            </select>
-          </form>
-          <ThemeToggle />
-        </div>
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="flex items-center justify-between gap-1 border-t border-rule pt-3 md:border-t-0 md:border-l md:pt-0 md:pl-3">
+        <select
+          id="lang-select"
+          aria-label={t.languageLabel}
+          autocomplete="off"
+          class="h-10 cursor-pointer rounded-full bg-transparent px-2 text-sm font-medium text-ink transition-colors hover:bg-steel/15"
+        >
+          {languageOptions.map((langOpt) => (
+            <option class="bg-paper text-ink" value={langOpt.code} selected={langOpt.code === lang}>
+              {langOpt.label}
+            </option>
+          ))}
+        </select>
+        <ThemeToggle />
       </div>
     </div>
   </nav>
@@ -86,11 +89,12 @@ const navLinks = [
   const menu = document.getElementById('menu-items');
   const menuIcon = document.getElementById('menu-icon');
 
-  const burgerPath = "M4 6h16M4 12h16m-7 6h7";
+  const burgerPath = "M4 8h16M4 16h16";
   const closePath = "M6 18L18 6M6 6l12 12";
 
   btn?.addEventListener('click', () => {
     menu?.classList.toggle('hidden');
+    menu?.classList.toggle('flex');
     const isHidden = menu?.classList.contains('hidden');
     menuIcon?.setAttribute('d', isHidden ? burgerPath : closePath);
     btn.setAttribute('aria-expanded', String(!isHidden));

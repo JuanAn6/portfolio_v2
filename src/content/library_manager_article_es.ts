@@ -7,10 +7,6 @@ import icons from "./article_icons";
  * qué ruta de `public/` dejarla.
  */
 const libraryManager: ProjectArticles = {
-    tabs: {
-        info: "Información",
-        technical: "Detalle técnico",
-    },
     info: {
         title: "Gestor de biblioteca",
         meta_title: "Gestor de biblioteca — Juan Antonio",

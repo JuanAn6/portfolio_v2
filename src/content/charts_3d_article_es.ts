@@ -7,10 +7,6 @@ import icons from "./article_icons";
  * `src` a la ruta de `public/` donde hay que copiarlo.
  */
 const charts3d: ProjectArticles = {
-    tabs: {
-        info: "Información",
-        technical: "Detalle técnico",
-    },
     info: {
         title: "Charts 3d",
         meta_title: "Charts 3d — Juan Antonio",

@@ -3,10 +3,6 @@ import icons from "./article_icons";
 
 /** Versió catalana de l'article "Gestió escolar". Reflecteix `school_es.ts`. */
 const school: ProjectArticles = {
-    tabs: {
-        info: "Informació",
-        technical: "Detall tècnic",
-    },
     info: {
         title: "Gestió escolar",
         meta_title: "Gestió escolar — Juan Antonio",

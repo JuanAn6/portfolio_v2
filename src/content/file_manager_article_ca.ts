@@ -3,10 +3,6 @@ import icons from "./article_icons";
 
 /** Versió catalana de l'article "Gestor d'arxius". Reflecteix `file_manager_article_es.ts`. */
 const fileManager: ProjectArticles = {
-    tabs: {
-        info: "Informació",
-        technical: "Detall tècnic",
-    },
     info: {
         title: "Gestor d'arxius",
         meta_title: "Gestor d'arxius — Juan Antonio",

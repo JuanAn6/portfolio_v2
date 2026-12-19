@@ -1,13 +1,10 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import BoxComponent from "../../components/BoxComponent.astro";
+import Card from "../../components/Card.astro";
+import PageTitle from "../../components/PageTitle.astro";
 import { getTranslations, languages } from "../../i18n";
 import type { Language } from "../../types/language.type";
-import type { Project } from "../../types/project.type";
-
-import projectsEs from "../../content/projects_es";
-import projectsEn from "../../content/projects_en";
-import projectsCa from "../../content/projects_ca";
+import { getProjects } from "../../content/projects";
 
 export { getStaticPaths } from "../../i18n";
 
@@ -15,11 +12,9 @@ const lang = Astro.params.lang as Language;
 const t = getTranslations(lang);
 const base = import.meta.env.BASE_URL;
 
-const projectsByLang: Record<Language, Project[]> = { es: projectsEs, en: projectsEn, ca: projectsCa };
-
 // Only projects whose detail page is actually published: `show_link` is what
 // the catalog uses to decide whether the page behind `link` exists yet.
-const projectPages = projectsByLang[lang]
+const projectPages = getProjects(lang)
   .filter((p) => p.show_link)
   .map((p) => ({ href: `${base}${lang}/projects/${p.link}`, label: p.title }));
 
@@ -37,69 +32,31 @@ const legalPages = [
 const otherLanguages = languages
   .filter((code) => code !== lang)
   .map((code) => ({ href: `${base}${code}`, label: t.languageOptions[code] }));
+
+const groups = [
+  { title: t.sitemap.kickerPages, links: pages },
+  { title: t.sitemap.kickerProjects, links: projectPages },
+  { title: t.sitemap.kickerLegal, links: legalPages },
+  { title: t.sitemap.kickerLanguages, intro: t.sitemap.languagesIntro, links: otherLanguages },
+].filter((group) => group.links.length > 0);
 ---
 
 <BaseLayout title={`${t.sitemap.title} — ${t.nav.my_name}`} description={t.sitemap.introduction}>
-  <section class="pb-12">
-    <h1 class="display">{t.sitemap.title}</h1>
-    <p class="mt-6 max-w-[60ch] text-muted">{t.sitemap.introduction}</p>
-  </section>
+  <PageTitle title={t.sitemap.title} intro={t.sitemap.introduction} />
 
-  <section class="pb-12">
-    <span class="kicker">01 · {t.sitemap.kickerPages}</span>
-    <hr class="caption-rule" />
-
-    <div class="mt-8">
-      <BoxComponent>
-        <ul class="flex flex-col gap-3">
-          {pages.map((page) => (
+  <div class="mt-14 grid gap-5 md:grid-cols-3">
+    {groups.map((group) => (
+      <Card>
+        <h2 class="text-xl font-semibold tracking-tight">{group.title}</h2>
+        {group.intro && <p class="mt-2 text-sm text-muted">{group.intro}</p>}
+        <ul class="mt-4 space-y-1">
+          {group.links.map((link) => (
             <li>
-              <a class="btn btn-ghost" href={page.href}>{page.label}</a>
-            </li>
-          ))}
-          {projectPages.map((page) => (
-            <li class="pl-6">
-              <a class="btn btn-ghost" href={page.href}>{page.label}</a>
+              <a class="inline-block py-1 text-steel-text underline-offset-4 hover:underline" href={link.href}>{link.label}</a>
             </li>
           ))}
         </ul>
-      </BoxComponent>
-    </div>
-  </section>
-
-  <section class="pb-12">
-    <span class="kicker">02 · {t.sitemap.kickerLegal}</span>
-    <hr class="caption-rule" />
-
-    <div class="mt-8">
-      <BoxComponent>
-        <ul class="flex flex-col gap-3">
-          {legalPages.map((page) => (
-            <li>
-              <a class="btn btn-ghost" href={page.href}>{page.label}</a>
-            </li>
-          ))}
-        </ul>
-      </BoxComponent>
-    </div>
-  </section>
-
-  <section>
-    <span class="kicker">03 · {t.sitemap.kickerLanguages}</span>
-    <hr class="caption-rule" />
-
-    <p class="mt-8 max-w-[60ch] text-muted">{t.sitemap.languagesIntro}</p>
-
-    <div class="mt-8">
-      <BoxComponent>
-        <ul class="flex flex-wrap gap-6">
-          {otherLanguages.map((option) => (
-            <li>
-              <a class="btn btn-ghost" href={option.href}>{option.label}</a>
-            </li>
-          ))}
-        </ul>
-      </BoxComponent>
-    </div>
-  </section>
+      </Card>
+    ))}
+  </div>
 </BaseLayout>

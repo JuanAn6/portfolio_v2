@@ -7,7 +7,7 @@
  * block to the array, never touching the .astro file.
  */
 
-/** A numbered section heading: the kicker + rule + title of the Industry sheet. */
+/** Opens a section: its heading sits beside the blocks that follow it. */
 export interface TitleBlock {
     type: "title";
     text: string;
@@ -15,7 +15,7 @@ export interface TitleBlock {
     id?: string;
 }
 
-/** A heading inside a section. Consecutive text blocks share one framed box. */
+/** A heading inside a section. */
 export interface SubtitleBlock {
     type: "subtitle";
     text: string;
@@ -28,8 +28,8 @@ export interface ParagraphBlock {
 }
 
 /**
- * The one line worth remembering from a section. Stands alone, framed, with an
- * optional icon to its left.
+ * The one line worth remembering from a section. Stands alone in a tinted card,
+ * with an optional icon to its left.
  */
 export interface QuoteBlock {
     type: "quote";
@@ -67,7 +67,7 @@ export interface ImageBlock {
     pending?: boolean;
 }
 
-/** A code listing. Not highlighted — a plain monospaced block inside the frame. */
+/** A code listing. Not highlighted — a plain monospaced block inside a card. */
 export interface CodeBlock {
     type: "code";
     code: string;
@@ -104,9 +104,4 @@ export interface Article {
 export interface ProjectArticles {
     info: Article;
     technical?: Article;
-    /** Tab labels, per locale. Falls back to English in `ProjectHeader`. */
-    tabs?: {
-        info: string;
-        technical: string;
-    };
 }

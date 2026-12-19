@@ -11,10 +11,6 @@ import icons from "./article_icons";
  * su sitio, basta con borrar la línea `pending` para que se vea la imagen.
  */
 const school: ProjectArticles = {
-    tabs: {
-        info: "Información",
-        technical: "Detalle técnico",
-    },
     info: {
         title: "Gestión escolar",
         meta_title: "Gestión escolar — Juan Antonio",

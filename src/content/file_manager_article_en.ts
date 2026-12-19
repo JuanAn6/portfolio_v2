@@ -3,10 +3,6 @@ import icons from "./article_icons";
 
 /** English version of the "File manager" article. Mirrors `file_manager_article_es.ts`. */
 const fileManager: ProjectArticles = {
-    tabs: {
-        info: "Overview",
-        technical: "Technical detail",
-    },
     info: {
         title: "File manager",
         meta_title: "File manager — Juan Antonio",

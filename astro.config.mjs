@@ -14,7 +14,7 @@ export default defineConfig({
       prefixDefaultLocale: true,
       // Astro's own redirect for `/` yields a bodyless response that a static
       // build cannot write, leaving no dist/index.html. src/pages/index.astro
-      // handles the redirect instead.
+      // serves the home page there instead.
       redirectToDefaultLocale: false,
     }
   },

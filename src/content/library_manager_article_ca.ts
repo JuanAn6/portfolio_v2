@@ -3,10 +3,6 @@ import icons from "./article_icons";
 
 /** Versió catalana de l'article "Gestor de biblioteca". Reflecteix `library_manager_article_es.ts`. */
 const libraryManager: ProjectArticles = {
-    tabs: {
-        info: "Informació",
-        technical: "Detall tècnic",
-    },
     info: {
         title: "Gestor de biblioteca",
         meta_title: "Gestor de biblioteca — Juan Antonio",

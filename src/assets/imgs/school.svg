@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <!-- Cover of the school project while there is no screenshot: a cafeteria calendar. -->
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#416180"/><stop offset="1" stop-color="#1d2d3d"/></linearGradient></defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect x="350" y="150" width="900" height="700" rx="48" fill="#eef6ff"/>
+  <rect x="410" y="214" width="240" height="32" rx="16" fill="#2c455d"/>
+  <circle cx="1120" cy="230" r="22" fill="#d6ebff"/><circle cx="1180" cy="230" r="22" fill="#d6ebff"/>
+  <rect x="570" y="300" width="140" height="106" rx="22" fill="#d6ebff"/>
+  <rect x="730" y="300" width="140" height="106" rx="22" fill="#597ea3"/>
+  <path d="m782 354 13 13 24-26" fill="none" stroke="#eef6ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="890" y="300" width="140" height="106" rx="22" fill="#d6ebff"/>
+  <rect x="1050" y="300" width="140" height="106" rx="22" fill="#597ea3"/>
+  <path d="m1102 354 13 13 24-26" fill="none" stroke="#eef6ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="410" y="426" width="140" height="106" rx="22" fill="#597ea3"/>
+  <path d="m462 480 13 13 24-26" fill="none" stroke="#eef6ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="570" y="426" width="140" height="106" rx="22" fill="#d6ebff"/>
+  <rect x="730" y="426" width="140" height="106" rx="22" fill="#597ea3"/>
+  <path d="m782 480 13 13 24-26" fill="none" stroke="#eef6ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="890" y="426" width="140" height="106" rx="22" fill="#d6ebff"/>
+  <rect x="1050" y="426" width="140" height="106" rx="22" fill="#597ea3"/>
+  <path d="m1102 480 13 13 24-26" fill="none" stroke="#eef6ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="410" y="552" width="140" height="106" rx="22" fill="#597ea3"/>
+  <path d="m462 606 13 13 24-26" fill="none" stroke="#eef6ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="570" y="552" width="140" height="106" rx="22" fill="#d6ebff"/>
+  <rect x="730" y="552" width="140" height="106" rx="22" fill="#597ea3"/>
+  <path d="m782 606 13 13 24-26" fill="none" stroke="#eef6ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="890" y="552" width="140" height="106" rx="22" fill="#d6ebff"/>
+  <rect x="1050" y="552" width="140" height="106" rx="22" fill="#d6ebff"/>
+  <rect x="410" y="678" width="140" height="106" rx="22" fill="#597ea3"/>
+  <path d="m462 732 13 13 24-26" fill="none" stroke="#eef6ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="570" y="678" width="140" height="106" rx="22" fill="#d6ebff"/>
+  <rect x="730" y="678" width="140" height="106" rx="22" fill="#597ea3"/>
+  <path d="m782 732 13 13 24-26" fill="none" stroke="#eef6ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="890" y="678" width="140" height="106" rx="22" fill="#d6ebff"/>
+</svg>

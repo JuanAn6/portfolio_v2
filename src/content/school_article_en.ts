@@ -3,10 +3,6 @@ import icons from "./article_icons";
 
 /** English version of the "School management" article. Mirrors `school_es.ts`. */
 const school: ProjectArticles = {
-    tabs: {
-        info: "Overview",
-        technical: "Technical detail",
-    },
     info: {
         title: "School management",
         meta_title: "School management — Juan Antonio",

@@ -3,10 +3,6 @@ import icons from "./article_icons";
 
 /** Versió catalana de l'article "Charts 3d". Reflecteix `charts_3d_article_es.ts`. */
 const charts3d: ProjectArticles = {
-    tabs: {
-        info: "Informació",
-        technical: "Detall tècnic",
-    },
     info: {
         title: "Charts 3d",
         meta_title: "Charts 3d — Juan Antonio",
