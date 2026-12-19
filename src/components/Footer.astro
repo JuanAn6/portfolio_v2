@@ -1,9 +1,8 @@
 ---
-import { getTranslations } from "../i18n";
+import { resolveLang, getTranslations } from "../i18n";
 import { legalOwner, copyrightSince } from "../content/legal";
-import type { Language } from "../types/language.type";
 
-const lang = Astro.params.lang as Language;
+const lang = resolveLang(Astro.params.lang);
 const t = getTranslations(lang);
 
 const base = import.meta.env.BASE_URL;
@@ -17,10 +16,9 @@ const links = [
 ];
 ---
 
-<!-- Closing rule of the sheet, mirroring the header: hairline, no shadow. -->
-<footer class="w-full border-t border-rule mt-16">
+<footer class="mt-24 w-full border-t border-rule">
   <div
-    class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 px-6 py-6"
+    class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 px-6 py-8"
   >
     <p class="text-sm text-muted">
       &copy; {years} {legalOwner.name} &middot; {t.footer.rights}
@@ -32,7 +30,7 @@ const links = [
           <li>
             <a
               href={link.href}
-              class="font-heading text-sm font-semibold uppercase tracking-[0.08em] text-ink no-underline hover:text-steel-text"
+              class="text-sm font-medium text-muted transition-colors hover:text-steel-text"
             >
               {link.label}
             </a>

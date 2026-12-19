@@ -1,0 +1,90 @@
+---
+// The home page, shared by /[lang]/ and the site root.
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { resolveLang, getTranslations } from "../i18n";
+import { getProjects } from "../content/projects";
+import Button from "./Button.astro";
+import Card from "./Card.astro";
+import ProjectCard from "./ProjectCard.astro";
+import Section from "./Section.astro";
+import Tag from "./Tag.astro";
+import profile from "../assets/imgs/profile.png";
+import Arrow from "../assets/arrow.astro";
+import Github from "../assets/github.astro";
+import Linkedin from "../assets/linkedin.astro";
+import Email from "../assets/email.astro";
+
+const lang = resolveLang(Astro.params.lang);
+const t = getTranslations(lang);
+const projectsHref = `${import.meta.env.BASE_URL}${lang}/projects`;
+
+const featured = getProjects(lang).slice(0, 2);
+---
+
+<BaseLayout canonical={`${import.meta.env.BASE_URL}${lang}/`}>
+  <section class="grid items-center gap-12 pt-12 sm:pt-16 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+    <div>
+      <h1 class="text-5xl leading-[1.02] font-semibold tracking-tighter sm:text-6xl lg:text-7xl">{t.home.title}</h1>
+      <p class="mt-6 max-w-[40ch] text-xl text-muted sm:text-2xl">{t.home.subtitle}</p>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <Button href={projectsHref} variant="primary">{t.home.cta_projects} <Arrow /></Button>
+        <Button href="#contact">{t.home.cta_contact}</Button>
+      </div>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-sm lg:max-w-none">
+      <div class="absolute inset-0 -z-10 rounded-full bg-steel/50 blur-3xl" aria-hidden="true"></div>
+      <Image
+        class="aspect-[4/5] w-full rounded-[2rem] object-cover object-[50%_60%] shadow-lift"
+        src={profile}
+        alt="Juan Antonio García Jiménez"
+        widths={[400, 600, 900]}
+        sizes="(min-width: 1024px) 430px, 384px"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+  </section>
+
+  <Section title={t.home.profile}>
+    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div class="reveal rounded-3xl bg-linear-to-br from-steel-700 to-steel-900 p-6 text-steel-100 shadow-soft sm:p-8 md:col-span-2">
+        <p class="text-xl leading-snug tracking-tight sm:text-2xl">{t.home.introduce_my_self}</p>
+      </div>
+      <Card class="flex flex-col gap-6 md:col-span-2 lg:col-span-1 lg:row-span-2">
+        {t.about.skills.groups.map((group) => (
+          <div>
+            <h3 class="font-semibold tracking-tight">{group.label}</h3>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              {group.items.map((item) => <Tag as="li">{item}</Tag>)}
+            </ul>
+          </div>
+        ))}
+      </Card>
+      <Card><p class="text-muted">{t.home.introduce_my_characteristics}</p></Card>
+      <Card><p class="text-muted">{t.home.introduce_my_objectives}</p></Card>
+    </div>
+  </Section>
+
+  {featured.length > 0 && (
+    <Section title={t.home.featured}>
+      <Button slot="action" href={projectsHref}>{t.home.view_all} <Arrow /></Button>
+      <div class="grid gap-5 md:grid-cols-2">
+        {featured.map((p) => <ProjectCard project={p} />)}
+      </div>
+    </Section>
+  )}
+
+  <section id="contact" class="scroll-mt-28 pt-20 sm:pt-28">
+    <Card class="bg-linear-to-br from-steel/25 to-steel/5 text-center sm:py-16">
+      <h2 class="text-4xl font-semibold tracking-tighter sm:text-5xl">{t.home.contact_title}</h2>
+      <p class="mx-auto mt-4 max-w-[48ch] text-lg text-muted">{t.home.contact_text}</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <Button href="mailto:juanangarciaji@gmail.com" variant="primary"><Email /> juanangarciaji@gmail.com</Button>
+        <Button target="_blank" rel="noopener noreferrer" href="https://es.linkedin.com/in/juan-antonio-garc%C3%ADa-jim%C3%A9nez-651078236"><Linkedin /> LinkedIn</Button>
+        <Button target="_blank" rel="noopener noreferrer" href="https://github.com/JuanAn6"><Github /> GitHub</Button>
+      </div>
+    </Card>
+  </section>
+</BaseLayout>

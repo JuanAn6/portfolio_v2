@@ -4,6 +4,7 @@
 // Astro.params, and there are no params here — the page lives outside [lang]/,
 // so it speaks every locale at once.
 import "../styles/global.css";
+import Button from "../components/Button.astro";
 
 const base = import.meta.env.BASE_URL;
 ---
@@ -33,23 +34,20 @@ const base = import.meta.env.BASE_URL;
     </script>
   </head>
 
-  <body class="bg-paper text-ink">
-    <main class="max-w-6xl mx-auto p-6 min-h-screen flex flex-col items-center justify-center gap-8 text-center">
-      <span class="kicker">Error 404</span>
+  <body class="bg-paper font-sans text-ink antialiased">
+    <main class="mx-auto flex min-h-screen max-w-6xl flex-col items-center justify-center gap-10 p-6 text-center">
+      <p class="bg-linear-to-b from-steel to-steel/20 bg-clip-text text-[clamp(7rem,28vw,18rem)] leading-none font-semibold tracking-tighter text-transparent">404</p>
 
-      <!-- The sheet is missing from the drawing set: a drawn figure, not an ornament. -->
-      <p class="font-heading text-[clamp(72px,16vw,160px)] leading-none font-semibold text-furniture">404</p>
-
-      <div class="space-y-1">
-        <p class="font-heading text-2xl uppercase tracking-[0.04em]">Esta página no existe.</p>
-        <p class="font-heading text-2xl uppercase tracking-[0.04em] text-muted">This page doesn't exist.</p>
-        <p class="font-heading text-2xl uppercase tracking-[0.04em] text-muted">Aquesta pàgina no existeix.</p>
+      <div class="space-y-2 text-xl tracking-tight sm:text-2xl">
+        <h1 class="font-semibold">Esta página no existe.</h1>
+        <p lang="en" class="text-muted">This page doesn't exist.</p>
+        <p lang="ca" class="text-muted">Aquesta pàgina no existeix.</p>
       </div>
 
-      <div class="flex flex-wrap justify-center gap-4">
-        <a href={`${base}es/`} class="btn btn-primary">Ir al inicio</a>
-        <a href={`${base}en/`} class="btn btn-secondary">Go home</a>
-        <a href={`${base}ca/`} class="btn btn-secondary">Anar a l&rsquo;inici</a>
+      <div class="flex flex-wrap justify-center gap-3">
+        <Button href={`${base}es/`} variant="primary">Ir al inicio</Button>
+        <Button href={`${base}en/`} lang="en">Go home</Button>
+        <Button href={`${base}ca/`} lang="ca">Anar a l&rsquo;inici</Button>
       </div>
     </main>
   </body>

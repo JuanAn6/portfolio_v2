@@ -1,16 +1,16 @@
 ---
-import { getTranslations } from "../i18n";
-import type { Language } from "../types/language.type";
+import { resolveLang, getTranslations } from "../i18n";
 
-// Lucide icons at stroke-width 1.5 — the hairline stroke of the system. Which
+// Lucide icons at stroke-width 1.5. Which
 // one shows is decided by the `dark` class on <html>, not by the script, so the
 // icon is already correct on the first paint.
-const lang = Astro.params.lang as Language;
+const lang = resolveLang(Astro.params.lang);
 const t = getTranslations(lang);
 ---
 <button
   id="theme-toggle"
-  class="btn btn-icon"
+  type="button"
+  class="inline-flex size-10 cursor-pointer items-center justify-center rounded-full text-ink transition-colors hover:bg-steel/15"
   aria-label={t.themeLabel}
 >
   <!-- moon -->

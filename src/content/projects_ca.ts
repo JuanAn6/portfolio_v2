@@ -8,7 +8,7 @@ const projects: Project[] = [
     {
         title: 'Gestor d\'arxius',
         description: 'Gestor d\'arxius integral, es pot instal·lar en un servidor privat per mantenir documents sensibles centralitzats i privats.',
-        img: file_manager.src,
+        img: file_manager,
         link: 'file_manager/info',
         show_link: false,
         git_hub_link: 'https://github.com/JuanAn6/file_manager',
@@ -19,7 +19,7 @@ const projects: Project[] = [
     {
         title: 'Gestor de biblioteca',
         description: 'Una petita aplicació per gestionar els préstecs de llibres, els llibres dins de la biblioteca i un portal d\'usuari per sol·licitar o retornar els llibres.',
-        img: library_manager.src,
+        img: library_manager,
         link: 'library_manager/info',
         show_link: false,
         git_hub_link: 'https://github.com/JuanAn6/library_manager',
@@ -30,7 +30,7 @@ const projects: Project[] = [
     {
         title: 'Charts 3d',
         description: 'Una petita llibreria per crear gràfics 3D interactius que es poden girar i veure des de qualsevol angle.',
-        img: charts3dimg.src,
+        img: charts3dimg,
         link: 'charts-3d/info',
         show_link: false,
         git_hub_link: 'https://github.com/JuanAn6/charts3d',

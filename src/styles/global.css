@@ -1,270 +1,101 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700&family=Barlow+Condensed:wght@400;600&display=swap');
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ══════════════════════════════════════════════════════════════════════════
-   Industry — tokens.
+/* Colour roles. `.dark` redefines them, so utilities such as `bg-paper` or
+   `text-ink` swap theme on their own and need no `dark:` variant.
 
-   Ported from the "Industry" design system (claude.ai/design): steel blue on
-   a light technical ground, Barlow Condensed over Barlow, a modular grid and
-   wireframe objects — square corners, a hairline border and "+" registration
-   marks at the corners. Cards and figures are transparent line drawings; the
-   primary button is the only solid object on the sheet.
-
-   The original system is light only. Here the roles are redefined under
-   `.dark` (same paper/ink inverted, accent one step lighter), so the Tailwind
-   utilities built on these tokens swap theme by themselves: a `dark:` variant
-   is NOT needed for every `bg-*`.
-   ══════════════════════════════════════════════════════════════════════ */
-
+   Write the override as `:root.dark`, not `:where(.dark)`: `:where()` has zero
+   specificity and the `:root` block above it would always win. */
 :root {
-  --ind-bg: #f2f2f3;
-  --ind-surface: #e9e9ea;
-  --ind-text: #1d1f20;
-  --ind-accent: #5980a6;
-  --ind-accent-hover: #597ea3;   /* accent-600 — one step up on a light ground */
-  --ind-accent-press: #416180;   /* accent-700 */
-  --ind-accent-text: #416180;    /* accent legible at text size (5.8:1) */
-  --ind-on-accent: #f2f2f3;      /* ink over the accent fill */
-  --ind-divider: color-mix(in srgb, #1d1f20 16%, transparent);
-  --ind-muted: color-mix(in srgb, #1d1f20 70%, transparent);
-  --ind-furniture: color-mix(in srgb, #1d1f20 55%, transparent);
+  --c-paper: #f2f2f3;
+  --c-surface: #e9e9ea;
+  --c-ink: #1d1f20;
+  --c-accent: #5980a6;
+  --c-accent-text: #416180;
+  --c-rule: color-mix(in srgb, #1d1f20 16%, transparent);
+  --c-muted: color-mix(in srgb, #1d1f20 72%, transparent);
 
-  --ind-accent-100: #eef6ff;
-  --ind-accent-200: #d6ebff;
-  --ind-accent-300: #b5d9fd;
-  --ind-accent-400: #94bce3;
-  --ind-accent-500: #749dc4;
-  --ind-accent-600: #597ea3;
-  --ind-accent-700: #416180;
-  --ind-accent-800: #2c455d;
-  --ind-accent-900: #1d2d3d;
+  /* The solid button. Steel 700, not the accent: text over the accent does not
+     reach AA contrast on the light theme. */
+  --c-primary: #416180;
+  --c-primary-hover: #2c455d;
+  --c-on-primary: #f2f2f3;
 
-  --ind-shadow-sm: 0 1px 2px color-mix(in srgb, #2b2b2d 14%, transparent);
-  --ind-shadow-md: 0 3px 10px color-mix(in srgb, #2b2b2d 16%, transparent);
-  --ind-shadow-lg: 0 12px 32px color-mix(in srgb, #2b2b2d 22%, transparent);
+  --c-shadow: color-mix(in srgb, #1d2d3d 12%, transparent);
 }
 
-/* Dark theme: same drawing, paper and ink inverted. The accent moves up to
-   step 400 to keep contrast over the dark ground, and the hover/press states
-   walk towards the light instead of towards the shadow.
-
-   Write it as `:root.dark`, not `:where(.dark)`: `:where()` has zero
-   specificity and the `:root` block above would always win. */
 :root.dark {
-  --ind-bg: #1a1c1d;
-  --ind-surface: #232527;
-  --ind-text: #f2f2f3;
-  --ind-accent: #94bce3;
-  --ind-accent-hover: #b5d9fd;
-  --ind-accent-press: #d6ebff;
-  --ind-accent-text: #b5d9fd;
-  --ind-on-accent: #1a1c1d;
-  --ind-divider: color-mix(in srgb, #f2f2f3 20%, transparent);
-  --ind-muted: color-mix(in srgb, #f2f2f3 72%, transparent);
-  --ind-furniture: color-mix(in srgb, #f2f2f3 55%, transparent);
+  --c-paper: #1a1c1d;
+  --c-surface: #232527;
+  --c-ink: #f2f2f3;
+  --c-accent: #94bce3;
+  --c-accent-text: #b5d9fd;
+  --c-rule: color-mix(in srgb, #f2f2f3 20%, transparent);
+  --c-muted: color-mix(in srgb, #f2f2f3 72%, transparent);
 
-  --ind-shadow-sm: 0 1px 2px color-mix(in srgb, #000 45%, transparent);
-  --ind-shadow-md: 0 3px 10px color-mix(in srgb, #000 50%, transparent);
-  --ind-shadow-lg: 0 12px 32px color-mix(in srgb, #000 60%, transparent);
+  --c-primary: #94bce3;
+  --c-primary-hover: #b5d9fd;
+  --c-on-primary: #1a1c1d;
+
+  --c-shadow: color-mix(in srgb, #000 45%, transparent);
 }
 
-/* The tokens, exposed as the Tailwind scale. `inline` makes the utilities
-   point straight at the `--ind-*` variables, so `.dark` rewrites them without
-   generating a second set of classes. */
+/* `inline` points the utilities straight at the variables above. */
 @theme inline {
-  --font-heading: "Barlow Condensed", system-ui, sans-serif;
-  --font-body: "Barlow", system-ui, sans-serif;
-  --font-sans: "Barlow", system-ui, sans-serif;
+  --font-sans: "Geist Variable", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
 
-  --color-paper: var(--ind-bg);
-  --color-surface: var(--ind-surface);
-  --color-ink: var(--ind-text);
-  --color-steel: var(--ind-accent);
-  --color-steel-text: var(--ind-accent-text);
-  --color-rule: var(--ind-divider);
-  --color-muted: var(--ind-muted);
-  --color-furniture: var(--ind-furniture);
+  --color-paper: var(--c-paper);
+  --color-surface: var(--c-surface);
+  --color-ink: var(--c-ink);
+  --color-steel: var(--c-accent);
+  --color-steel-text: var(--c-accent-text);
+  --color-rule: var(--c-rule);
+  --color-muted: var(--c-muted);
+  --color-primary: var(--c-primary);
+  --color-primary-hover: var(--c-primary-hover);
+  --color-on-primary: var(--c-on-primary);
 
-  --color-steel-100: var(--ind-accent-100);
-  --color-steel-200: var(--ind-accent-200);
-  --color-steel-300: var(--ind-accent-300);
-  --color-steel-400: var(--ind-accent-400);
-  --color-steel-500: var(--ind-accent-500);
-  --color-steel-600: var(--ind-accent-600);
-  --color-steel-700: var(--ind-accent-700);
-  --color-steel-800: var(--ind-accent-800);
-  --color-steel-900: var(--ind-accent-900);
+  --shadow-soft: 0 1px 2px var(--c-shadow), 0 8px 24px -12px var(--c-shadow);
+  --shadow-lift: 0 2px 4px var(--c-shadow), 0 20px 40px -16px var(--c-shadow);
+}
 
-  --shadow-sm: var(--ind-shadow-sm);
-  --shadow-md: var(--ind-shadow-md);
-  --shadow-lg: var(--ind-shadow-lg);
+/* The steel ramp is the same in both themes. */
+@theme {
+  --color-steel-100: #eef6ff;
+  --color-steel-200: #d6ebff;
+  --color-steel-300: #b5d9fd;
+  --color-steel-400: #94bce3;
+  --color-steel-500: #749dc4;
+  --color-steel-600: #597ea3;
+  --color-steel-700: #416180;
+  --color-steel-800: #2c455d;
+  --color-steel-900: #1d2d3d;
 }
 
 @layer base {
-  html { -webkit-text-size-adjust: 100%; }
-
-  body {
-    background: var(--ind-bg);
-    color: var(--ind-text);
-    font-family: "Barlow", system-ui, sans-serif;
-    font-size: 15px;
-    line-height: 1.55;
-    text-wrap: pretty;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-family: "Barlow Condensed", system-ui, sans-serif;
-    font-weight: 600;
-    line-height: 1.12;
-    letter-spacing: 0.01em;
-    text-transform: uppercase;
-  }
-
-  a { color: var(--ind-accent-text); text-underline-offset: 3px; }
-  img { display: block; max-width: 100%; }
-
-  :focus { outline: none; }
-  :focus-visible { outline: 2px solid var(--ind-accent); outline-offset: 2px; }
-  ::selection { background: color-mix(in srgb, var(--ind-accent) 30%, transparent); }
+  body { text-wrap: pretty; }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--c-accent); outline-offset: 3px; }
+  ::selection { background: color-mix(in srgb, var(--c-accent) 30%, transparent); }
 }
 
-@layer components {
-  /* — the wireframe frame: square, hairline border, registration marks.
-       Every drawn object of the system carries it. — */
-  .bp {
-    position: relative;
-    border: 1px solid var(--ind-divider);
-    border-radius: 0;
-    background: transparent;
-  }
-  /* .duotone clips its layer (overflow:hidden) and the marks live OUTSIDE
-     the box, so when they share a wrapper the frame wins. */
-  .bp.duotone { overflow: visible; }
+@keyframes reveal {
+  from { opacity: 0; translate: 0 1.5rem; }
+}
 
-  .bp > .corner {
-    position: absolute;
-    width: 15px; height: 15px;
-    color: var(--ind-furniture);
-    pointer-events: none;
+/* Fades an element in as it scrolls into view. Pure CSS: browsers without
+   scroll-driven animations, and visitors who ask for reduced motion, simply
+   get the element already in place. */
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(60%, 16rem);
+    }
   }
-  .bp > .corner::before,
-  .bp > .corner::after { content: ""; position: absolute; background: currentColor; }
-  .bp > .corner::before { left: 7px; top: 0; width: 1px; height: 100%; }
-  .bp > .corner::after  { top: 7px; left: 0; width: 100%; height: 1px; }
-  .bp > .corner.tl { top: -8px; left: -8px; }
-  .bp > .corner.tr { top: -8px; right: -8px; }
-  .bp > .corner.bl { bottom: -8px; left: -8px; }
-  .bp > .corner.br { bottom: -8px; right: -8px; }
-
-  /* Frame hover: the border moves towards the accent. No lifting, no rounding. */
-  .bp-hover { transition: border-color .2s ease, background-color .2s ease; }
-  .bp-hover:hover { border-color: color-mix(in srgb, var(--ind-accent) 70%, transparent); }
-
-  /* — photography: steel screen print — */
-  .duotone { position: relative; overflow: hidden; }
-  .duotone::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: var(--ind-accent); mix-blend-mode: color;
-  }
-  .duotone img { filter: saturate(.25) contrast(1.05); }
-
-  /* — labels over a drawn rule: the label goes ABOVE, the content below — */
-  .kicker {
-    display: block;
-    font-family: "Barlow Condensed", system-ui, sans-serif;
-    font-weight: 600; font-size: 13px; line-height: 12px;
-    letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--ind-accent-text);
-    font-feature-settings: "tnum" 1;
-    margin: 0 0 12px;
-  }
-  .caption-rule { height: 1px; border: 0; margin: 0 0 12px; background: var(--ind-divider); }
-
-  /* — buttons — */
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    cursor: pointer; text-decoration: none;
-    font-family: "Barlow Condensed", system-ui, sans-serif; font-weight: 600;
-    font-size: 14px; line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase;
-    color: var(--ind-text);
-    background: transparent;
-    border: 1px solid var(--ind-divider); border-radius: 0;
-    padding: 6.8px 12.24px;
-    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
-  }
-  .btn:disabled { opacity: .45; cursor: not-allowed; }
-  .btn-primary {
-    background: var(--ind-accent); border-color: var(--ind-accent); color: var(--ind-on-accent);
-  }
-  .btn-primary:hover { background: var(--ind-accent-hover); border-color: var(--ind-accent-hover); }
-  .btn-primary:active { background: var(--ind-accent-press); border-color: var(--ind-accent-press); }
-  .btn-secondary:hover { background: color-mix(in srgb, var(--ind-text) 7%, transparent); }
-  .btn-secondary:active { background: color-mix(in srgb, var(--ind-text) 14%, transparent); }
-  .btn-ghost { border-color: transparent; color: var(--ind-accent-text); padding-inline: 3.4px; }
-  .btn-ghost:hover { background: color-mix(in srgb, var(--ind-accent) 12%, transparent); }
-  .btn-ghost:active { background: color-mix(in srgb, var(--ind-accent) 20%, transparent); }
-  .btn-icon { width: 36px; height: 36px; padding: 0; }
-
-  /* — tags — */
-  .tag {
-    display: inline-flex; align-items: center;
-    font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
-    padding: 3px 10px; border-radius: 0;
-    border: 1px solid var(--ind-divider);
-    color: var(--ind-muted);
-  }
-  .tag-accent { border-color: var(--ind-accent); color: var(--ind-accent-text); }
-
-  /* — segmented control (the tabs on each project): a single drawn object,
-       split by hairlines; the active option is the only solid one — */
-  .seg {
-    display: inline-flex; flex-wrap: wrap;
-    border: 1px solid var(--ind-divider); border-radius: 0;
-  }
-  .seg-opt {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 7px 14px; text-decoration: none;
-    font-family: "Barlow Condensed", system-ui, sans-serif; font-weight: 600;
-    font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--ind-text);
-    transition: background-color .15s ease;
-  }
-  .seg-opt + .seg-opt { border-left: 1px solid var(--ind-divider); }
-  .seg-opt[aria-current="page"] { background: var(--ind-accent); color: var(--ind-on-accent); }
-  .seg-opt:not([aria-current="page"]):hover { background: color-mix(in srgb, var(--ind-text) 7%, transparent); }
-
-  /* — fields — */
-  .input {
-    width: 100%; min-height: 36px; padding: 6px 10px;
-    font: inherit; font-size: 14px;
-    color: var(--ind-text); caret-color: var(--ind-accent);
-    background: transparent;
-    border: 1px solid var(--ind-divider); border-radius: 0;
-  }
-  .input:hover { border-color: color-mix(in srgb, var(--ind-text) 45%, transparent); }
-  .input:focus-visible { border-color: var(--ind-accent); outline-offset: 0; }
-
-  /* — table — */
-  .table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  .table th {
-    text-align: left; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--ind-muted);
-    padding: 6.8px; border-bottom: 1px solid var(--ind-divider);
-  }
-  .table td {
-    padding: 6.8px;
-    border-bottom: 1px solid color-mix(in srgb, var(--ind-text) 8%, transparent);
-  }
-
-  /* — the cover headline: condensed, caps, leading ratio 1.04 — */
-  .display {
-    font-family: "Barlow Condensed", system-ui, sans-serif; font-weight: 600;
-    font-size: clamp(40px, 6.4vw, 84px);
-    line-height: clamp(42px, 6.7vw, 88px);
-    letter-spacing: 0.01em; text-transform: uppercase;
-    margin-left: -0.052em; /* optical left alignment, value measured from the system */
-  }
-  .display .line { display: block; }
 }

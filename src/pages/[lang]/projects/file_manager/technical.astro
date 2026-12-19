@@ -7,12 +7,10 @@ import ProjectHeader from '../../../../components/projects/ProjectHeader.astro';
 export { getStaticPaths } from '../../../../i18n';
 
 const lang = Astro.params.lang as Language;
-const projectBase = `${import.meta.env.BASE_URL}${lang}/projects/example_project`;
+const projectBase = `${import.meta.env.BASE_URL}${lang}/projects/file_manager`;
 ---
 
-<BaseLayout title="Example project">
-  <div class='flex flex-col items-start'>
-    <ProjectHeader title="File Manager" projectBase={projectBase} active="technical" />
-    <ExampleProjectTechnicalComponent />
-  </div>
+<BaseLayout title="File Manager">
+  <ProjectHeader title="File Manager" projectBase={projectBase} active="technical" />
+  <ExampleProjectTechnicalComponent />
 </BaseLayout>

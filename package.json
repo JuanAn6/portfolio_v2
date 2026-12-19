@@ -11,6 +11,8 @@
 		"cf:dev": "astro build && wrangler dev"
 	},
 	"dependencies": {
+		"@fontsource-variable/geist": "^5.3.1",
+		"@fontsource-variable/geist-mono": "^5.3.1",
 		"@tailwindcss/vite": "^4.1.17",
 		"astro": "^5.16.3",
 		"tailwindcss": "^4.1.17"
