@@ -11,8 +11,6 @@ const projectBase = `${import.meta.env.BASE_URL}${lang}/projects/example_project
 ---
 
 <BaseLayout title="Example project">
-  <div class='flex flex-col items-start'>
-    <ProjectHeader title="Example project" projectBase={projectBase} active="technical" />
-    <ExampleProjectTechnicalComponent />
-  </div>
+  <ProjectHeader title="Example project" projectBase={projectBase} active="technical" />
+  <ExampleProjectTechnicalComponent />
 </BaseLayout>

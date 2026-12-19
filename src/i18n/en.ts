@@ -10,13 +10,6 @@ const en: typeof es = {
         en: "English",
         ca: "Català"
     },
-    kickers: {
-        profile: "Profile",
-        contact: "Contact",
-        catalog: "Catalog",
-        notes: "Notes",
-        detail: "Detail",
-    },
     nav: {
         home: "Home",
         projects: "Projects",
@@ -85,11 +78,18 @@ const en: typeof es = {
         languagesIntro: "The whole site is also available in these languages.",
     },
     home: {
+        profile: "Profile",
         title: "Hello, I'm Juan Antonio García Jiménez",
         subtitle: "Web and cross platform developer",
         introduce_my_self: "I have over three years of experience in web application development, working from backend logic and database to building clear and functional interfaces.",
         introduce_my_characteristics: "I am characterized by maintaining a proactive, curious, and demanding attitude toward my own work. I always seek to learn more, improve my skills, and contribute real value to every project.",
         introduce_my_objectives: "My goal is to continue growing professionally while contributing on teams and products that have an impact.",
+        cta_projects: "View projects",
+        cta_contact: "Get in touch",
+        featured: "Featured projects",
+        view_all: "All projects",
+        contact_title: "Shall we talk?",
+        contact_text: "You can email me or find me on LinkedIn and GitHub.",
     },
     about: {
         title: "About me",
@@ -171,7 +171,9 @@ const en: typeof es = {
         title: "Projects",
         show_details:"Show details",
         introduction: "This is a small collection of projects I have done during my years of study and during my free time.",
-        developing: "Developing"
+        developing: "Developing",
+        tab_info: "Information",
+        tab_technical: "Technical details",
     }
 };
 

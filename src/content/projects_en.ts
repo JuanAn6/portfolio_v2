@@ -8,7 +8,7 @@ const projects: Project[] = [
     {
         title: 'File manager',
         description: 'A complete file manager, it can be installed on a private server to keep sensitive documents centralized and private.',
-        img: file_manager.src,
+        img: file_manager,
         link: 'file_manager/info',
         show_link: false,
         git_hub_link: 'https://github.com/JuanAn6/file_manager',
@@ -19,7 +19,7 @@ const projects: Project[] = [
     {
         title: 'Library manager',
         description: 'A small application to manage book loans, the books inside the library and a user portal to request or return books.',
-        img: library_manager.src,
+        img: library_manager,
         link: 'library_manager/info',
         show_link: false,
         git_hub_link: 'https://github.com/JuanAn6/library_manager',
@@ -30,7 +30,7 @@ const projects: Project[] = [
     {
         title: 'Charts 3d',
         description: 'A small library for creating interactive 3D charts that can be rotated and viewed from any angle.',
-        img: charts3dimg.src,
+        img: charts3dimg,
         link: 'charts-3d/info',
         show_link: false,
         git_hub_link: 'https://github.com/JuanAn6/charts3d',

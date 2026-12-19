@@ -1,7 +1,9 @@
+import type { ImageMetadata } from "astro";
+
 export interface Project {
     title: string;
     description: string;
-    img: string;
+    img: ImageMetadata;
     /** Path under `<lang>/projects/`, e.g. `example_project/info`. */
     stack: Array<String>;
     link: string;

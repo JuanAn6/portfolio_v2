@@ -1,0 +1,21 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  as?: "div" | "article" | "li";
+  /** Drop the inner padding, for cards that start with a full-bleed image. */
+  flush?: boolean;
+}
+
+const { as: Tag = "div", flush = false, class: className, ...rest } = Astro.props;
+---
+<Tag
+  class:list={[
+    "reveal rounded-3xl border border-rule bg-surface shadow-soft",
+    flush ? "overflow-hidden" : "p-6 sm:p-8",
+    className,
+  ]}
+  {...rest}
+>
+  <slot />
+</Tag>
